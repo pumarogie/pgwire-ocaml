@@ -1,12 +1,8 @@
 # pgwire-ocaml
 
-**A small but real relational database, written from scratch in OCaml, that real `psql` connects to.**
+Connect with `psql` to a relational database written in OCaml. The engine implements the PostgreSQL wire protocol, parses SQL, plans queries and stores rows on disk. It uses the OCaml standard library, `unix` and `threads`.
 
-No database libraries. No parser generators. No frameworks. Just the OCaml
-standard library, `unix`, and `threads` — ~1,450 lines implementing the
-PostgreSQL wire protocol, a SQL parser, a query planner, on-disk storage, and
-concurrency. Point the real `psql` client at it and run queries against your own
-engine.
+Start the server with the [local instructions](#quick-start), then try an indexed lookup.
 
 ```console
 $ psql -h 127.0.0.1 -p 5434 -U postgres
@@ -146,7 +142,7 @@ Requires OCaml + `dune` + `opam` (and `psql` to play client).
 # build
 dune build
 
-# run the tests (15 assert-based cases across every layer)
+# run the tests
 dune runtest
 
 # start the server (listens on 127.0.0.1:5434; override with PGWIRE_PORT)
@@ -230,8 +226,7 @@ Optimizations applied (all test-covered, behavior unchanged):
 dune runtest
 ```
 
-15 assert-based tests (`test/test_pgwire.ml`) cover every layer — they fail the
-build on any regression:
+The [test suite](test/test_pgwire.ml) exercises the following parts of the engine.
 
 - **storage** — slotted-page round-trip, tuple encode/decode (incl. NULL and
   negative ints), persistence reload after a simulated restart
